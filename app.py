@@ -6,8 +6,8 @@ Este script despliega un modelo optimizado de Random Forest Regressor entrenado 
 StandardScaler, para predecir la afinidad de acoplamiento molecular (docking score
 en kcal/mol, estilo AutoDock Vina).
 
-Artefactos requeridos en la misma carpeta que este archivo:
-    - modelo_random_forest_malaria_optimo.joblib
+Artefactos requeridos respecto a este archivo:
+    - modelo/modelo_random_forest_malaria_optimo.joblib
     - scaler_malaria.joblib
 """
 
@@ -74,7 +74,7 @@ st.markdown(
 # ==============================================================================
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 RUTA_SCALER = os.path.join(BASE_DIR, "scaler_malaria.joblib")
-RUTA_MODELO = os.path.join(BASE_DIR, "modelo_random_forest_malaria_optimo.joblib")
+RUTA_MODELO = os.path.join(BASE_DIR, "modelo", "modelo_random_forest_malaria_optimo.joblib")
 
 # Orden exacto utilizado durante el entrenamiento (NO modificar el orden)
 DESCRIPTORES_MODELO = [
@@ -108,7 +108,7 @@ def cargar_artefactos():
     if not os.path.exists(RUTA_SCALER):
         raise FileNotFoundError(f"No se encontró el archivo '{os.path.basename(RUTA_SCALER)}'.")
     if not os.path.exists(RUTA_MODELO):
-        raise FileNotFoundError(f"No se encontró el archivo '{os.path.basename(RUTA_MODELO)}'.")
+        raise FileNotFoundError(f"No se encontró el archivo '{os.path.relpath(RUTA_MODELO, BASE_DIR)}'.")
 
     scaler_obj = joblib.load(RUTA_SCALER)
     modelo_obj = joblib.load(RUTA_MODELO)
@@ -313,8 +313,8 @@ with st.sidebar:
         st.error("❌ Error al cargar artefactos")
         st.caption(error_carga)
         st.info(
-            "Asegúrate de subir `modelo_random_forest_malaria_optimo.joblib` y "
-            "`scaler_malaria.joblib` en la raíz del repositorio de GitHub."
+            "Asegúrate de subir `modelo/modelo_random_forest_malaria_optimo.joblib` y "
+            "`scaler_malaria.joblib` en el repositorio de GitHub."
         )
 
     st.divider()
@@ -750,11 +750,11 @@ with tab_info:
     st.markdown(
         """
         1. Crea un repositorio en **GitHub** (por ejemplo, `screening-malaria-rf`).
-        2. Sube estos 4 archivos a la **raíz** del repositorio:
-           - `app.py` (este archivo)
-           - `requirements.txt` (con las librerías y versiones exactas)
-           - `modelo_random_forest_malaria_optimo.joblib`
-           - `scaler_malaria.joblib`
+        2. Sube los archivos al repositorio respetando esta estructura:
+           - `app.py` (en la raíz)
+           - `requirements.txt` (en la raíz, con las librerías y versiones exactas)
+           - `modelo/modelo_random_forest_malaria_optimo.joblib` (dentro de la carpeta `modelo`)
+           - `scaler_malaria.joblib` (en la raíz)
         3. Si el archivo `.joblib` del modelo supera los **100 MB**, comprímelo desde tu cuaderno con
            `joblib.dump(modelo, "modelo_random_forest_malaria_optimo.joblib", compress=3)` o súbelo usando **Git LFS**.
         4. Ingresa a [share.streamlit.io](https://share.streamlit.io/), conecta tu cuenta de GitHub,
